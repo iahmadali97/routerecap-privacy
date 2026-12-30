@@ -71,22 +71,23 @@
     <ul>
       <li><strong>User-selected files (Storage Access Framework):</strong> When you choose a <code>Timeline.json</code> file, the app accesses only that specific file granted through Android's system document picker.</li>
       <li><strong>Saving &amp; sharing videos (MediaStore / Share Sheet):</strong> Rendered MP4 videos are saved to your chosen location (such as Movies/RouteRecap) or shared via Android's system share sheet only when you request it.</li>
+      <li><strong>Optional network access (<code>INTERNET</code>):</strong> Used solely when the <em>High-Res Satellite Map (NASA GIBS)</em> option is enabled to download a public-domain NASA Blue Marble regional map image using a <strong>coarse 5°-snapped bounding box</strong> (minimum 25°×25° regional span). Precise coordinates, routes, and Home/Work addresses are <strong>never</strong> transmitted. You can turn this off anytime to run 100% offline with the bundled world map.</li>
       <li><strong>No background location permission:</strong> The app does not request <code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>, or <code>ACCESS_BACKGROUND_LOCATION</code>.</li>
     </ul>
 
     <h2>4. Local Storage &amp; Deletion</h2>
     <p>
-      Temporary parsed trips, style presets, privacy zone exclusions, and preview caches are stored inside the app's private storage on your device.
+      Temporary parsed trips, style presets, privacy zone exclusions, and cached regional map images are stored inside the app's private storage on your device.
       Android's automatic cloud backup is disabled for sensitive imported timeline caches (<code>dataExtractionRules</code> / <code>fullBackupContent</code>).
       Clearing app storage or uninstalling Route Recap permanently deletes all local app data.
     </p>
 
-    <h2>5. Third-Party Libraries &amp; Future Optional Services</h2>
+    <h2>5. Third-Party Libraries &amp; Open Data</h2>
     <p>
-      The current release runs on-device using open-source AndroidX, Jetpack Compose, Material 3, Kotlin Coroutines/Serialization,
-      and Android MediaCodec/MediaMuxer APIs (Apache License 2.0). If a future release adds optional online features such as
-      streaming satellite map tiles or reverse geocoding for town/city labels, this Privacy Policy will be updated before those features ship,
-      and any required disclosures will be clearly presented in-app and in Google Play Data Safety.
+      Route Recap uses open-source AndroidX, Jetpack Compose, Material 3, Kotlin Coroutines, and Android MediaCodec/MediaMuxer APIs (Apache License 2.0),
+      plus bundled offline city labels (GeoNames, CC BY 4.0) and country/state borders (Natural Earth, Public Domain).
+      When high-res satellite detail is enabled, imagery is fetched directly from NASA's public-domain GIBS Blue Marble service.
+      No ZaynAli Labs backend, analytics, or ad SDKs are used.
     </p>
 
     <h2>6. Children's Privacy</h2>
