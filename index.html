@@ -71,13 +71,13 @@
     <ul>
       <li><strong>User-selected files (Storage Access Framework):</strong> When you choose a <code>Timeline.json</code> file, the app accesses only that specific file granted through Android's system document picker.</li>
       <li><strong>Saving &amp; sharing videos (MediaStore / Share Sheet):</strong> Rendered MP4 videos are saved to your chosen location (such as Movies/RouteRecap) or shared via Android's system share sheet only when you request it.</li>
-      <li><strong>Optional network access (<code>INTERNET</code>):</strong> Used solely when the <em>High-Res Satellite Map (NASA GIBS)</em> option is enabled to download a public-domain NASA Blue Marble regional map image using a <strong>coarse 5°-snapped bounding box</strong> (minimum 25°×25° regional span). Precise coordinates, routes, and Home/Work addresses are <strong>never</strong> transmitted. You can turn this off anytime to run 100% offline with the bundled world map.</li>
+      <li><strong>Optional network access (<code>INTERNET</code>):</strong> Used only when enabled for: (a) <em>High-Res Satellite Map (NASA GIBS)</em>, downloading a public-domain regional satellite map via a <strong>coarse 5°-snapped bounding box</strong>; and (b) <em>Exact Place Names (Android Geocoder)</em>, resolving human-readable town/city names <strong>strictly for non-private trip stops (&gt;22 km from Home/Work)</strong> and caching them on device. Home and Workplace coordinates are <strong>never</strong> queried or transmitted. Both options can be disabled anytime in Style settings to run 100% offline.</li>
       <li><strong>No background location permission:</strong> The app does not request <code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>, or <code>ACCESS_BACKGROUND_LOCATION</code>.</li>
     </ul>
 
     <h2>4. Local Storage &amp; Deletion</h2>
     <p>
-      Temporary parsed trips, style presets, privacy zone exclusions, and cached regional map images are stored inside the app's private storage on your device.
+      Temporary parsed trips, style presets, privacy zone exclusions, resolved place-name cache, and cached regional map images are stored inside the app's private storage on your device.
       Android's automatic cloud backup is disabled for sensitive imported timeline caches (<code>dataExtractionRules</code> / <code>fullBackupContent</code>).
       Clearing app storage or uninstalling Route Recap permanently deletes all local app data.
     </p>
@@ -85,7 +85,7 @@
     <h2>5. Third-Party Libraries &amp; Open Data</h2>
     <p>
       Route Recap uses open-source AndroidX, Jetpack Compose, Material 3, Kotlin Coroutines, and Android MediaCodec/MediaMuxer APIs (Apache License 2.0),
-      plus bundled offline city labels (GeoNames, CC BY 4.0) and country/state borders (Natural Earth, Public Domain).
+      plus bundled offline city labels (GeoNames <code>cities1000</code>, 149k cities, CC BY 4.0) and country/state borders (Natural Earth, Public Domain).
       When high-res satellite detail is enabled, imagery is fetched directly from NASA's public-domain GIBS Blue Marble service.
       No ZaynAli Labs backend, analytics, or ad SDKs are used.
     </p>
